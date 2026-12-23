@@ -129,8 +129,18 @@
       .timeline time{font-variant-numeric:tabular-nums;font-weight:800;color:var(--teal);font-size:.92rem;text-align:right;padding-top:1px}
       .timeline .node{width:13px;height:13px;border-radius:50%;background:var(--panel);border:3px solid var(--teal);margin:5px auto 0;z-index:1}
       .timeline li.hot .node{border-color:var(--accent)}
-      .timeline h3{margin:0 0 2px;font-size:1rem}
+      .timeline h3{margin:0 0 2px;font-size:1rem;display:flex;align-items:center;flex-wrap:wrap;gap:3px 8px}
       .timeline p{margin:0;color:var(--muted);font-size:.93rem;max-width:44em}
+      .timeline .day-tag{font-size:.7rem;padding:1px 8px}
+      .timeline .day-tag.latest{background:color-mix(in srgb,var(--accent) 15%,transparent);color:var(--accent)}
+      .timeline li.day-head{padding:20px 0 2px;align-items:center}
+      .timeline li.day-head:first-child{padding-top:8px}
+      .timeline li.day-head .node{width:15px;height:15px;margin-top:0;background:var(--teal);border-color:var(--teal)}
+      .timeline li.day-head.latest .node{background:var(--accent);border-color:var(--accent)}
+      .timeline li.day-head h3{margin:0}
+      .timeline .day-pill{display:inline-flex;align-items:center;padding:3px 13px;border-radius:99px;background:var(--teal);color:#fff;font-size:.95rem;font-weight:800;line-height:1.45}
+      .timeline li.day-head.latest .day-pill{background:var(--accent);color:var(--accent-ink)}
+      .timeline .day-meta{font-size:.88rem;font-weight:600;color:var(--muted)}
       /* 30 day grid */
       .days{display:grid;grid-template-columns:repeat(10,1fr);gap:8px}
       .day{aspect-ratio:1;border-radius:12px;border:1px dashed var(--line);background:var(--panel);color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:.72rem}
@@ -380,58 +390,67 @@
       <section id="timeline">
         <h2>骑行时间线</h2>
         <p class="sub">按发布视频梳理：Day 1（12 月 22 日）、Day 2（12 月 23 日）逐时记录（时间为视频中提及的当地时间，约数）。</p>
+        <!-- 时间线按天分组：每天先加一个 li.day-head 组标题（最新一天加 .latest），当天每个节点的 h3 里带 day-tag 标记 -->
         <ol class="timeline">
+          <li class="day-head">
+            <span></span><span class="node"></span>
+            <h3><span class="day-pill">Day 1</span><span class="day-meta">12 月 22 日 · 曼谷 → 安帕瓦</span></h3>
+          </li>
           <li>
             <time>10:00</time><span class="node"></span>
-            <div><h3>曼谷装车出发</h3><p>挑战规则公布：总距离约 2300 公里、30 天骑完（含休息日），每天约 100 公里。王师傅的车满载约 45 公斤，史蒂文骑摩托车陪跑。</p></div>
+            <div><h3>曼谷装车出发<span class="tag day-tag">Day 1</span></h3><p>挑战规则公布：总距离约 2300 公里、30 天骑完（含休息日），每天约 100 公里。王师傅的车满载约 45 公斤，史蒂文骑摩托车陪跑。</p></div>
           </li>
           <li class="hot">
             <time>上午</time><span class="node"></span>
-            <div><h3>在曼谷车流里「豪赌」</h3><p>靠左行驶还不适应，路窄、坑洼、车密，只能钻空子走。两人感叹泰国司机不按喇叭，但改装摩托的排气声一点不小。</p></div>
+            <div><h3>在曼谷车流里「豪赌」<span class="tag day-tag">Day 1</span></h3><p>靠左行驶还不适应，路窄、坑洼、车密，只能钻空子走。两人感叹泰国司机不按喇叭，但改装摩托的排气声一点不小。</p></div>
           </li>
           <li>
             <time>13:30</time><span class="node"></span>
-            <div><h3>骑了 30 公里，午饭打抛饭</h3><p>路边小店经典打抛饭加饮料约 37 元。33°C 高温下没什么胃口，补水成了头等大事。</p></div>
+            <div><h3>骑了 30 公里，午饭打抛饭<span class="tag day-tag">Day 1</span></h3><p>路边小店经典打抛饭加饮料约 37 元。33°C 高温下没什么胃口，补水成了头等大事。</p></div>
           </li>
           <li class="hot">
             <time>下午</time><span class="node"></span>
-            <div><h3>导航热点断了，多走 20 多公里</h3><p>离线地图靠手机热点供网，热点一断导航停走，两人朝前多骑十几公里才发现，一个小时白走。美功铁道市场的火车是赶不上了。</p></div>
+            <div><h3>导航热点断了，多走 20 多公里<span class="tag day-tag">Day 1</span></h3><p>离线地图靠手机热点供网，热点一断导航停走，两人朝前多骑十几公里才发现，一个小时白走。美功铁道市场的火车是赶不上了。</p></div>
           </li>
           <li>
             <time>15:30</time><span class="node"></span>
-            <div><h3>出曼谷，进椰林</h3><p>离开城区后是厂区和一望无际的香水椰林，骑了一下午还在椰树林里。路边香水椰 10 泰铢一个（约 2 元），现开现喝。</p></div>
+            <div><h3>出曼谷，进椰林<span class="tag day-tag">Day 1</span></h3><p>离开城区后是厂区和一望无际的香水椰林，骑了一下午还在椰树林里。路边香水椰 10 泰铢一个（约 2 元），现开现喝。</p></div>
           </li>
           <li>
             <time>傍晚</time><span class="node"></span>
-            <div><h3>抵达夜功府，住「当地最好的酒店」</h3><p>全天约 110 公里，手疼到洗澡拿花洒都费劲。住的是一家度假村式酒店——这趟泰国段的住宿策略是每晚都订当地最好的。</p></div>
+            <div><h3>抵达夜功府，住「当地最好的酒店」<span class="tag day-tag">Day 1</span></h3><p>全天约 110 公里，手疼到洗澡拿花洒都费劲。住的是一家度假村式酒店——这趟泰国段的住宿策略是每晚都订当地最好的。</p></div>
           </li>
           <li>
             <time>晚上</time><span class="node"></span>
-            <div><h3>安帕瓦水上市场晚饭</h3><p>烤大头虾、安帕瓦特产歪头鱼、蟹肉炒饭、炒空心菜，两人约 150 元，吃得心服口服。萤火虫包船 600 泰铢，嫌冷清没坐。</p></div>
+            <div><h3>安帕瓦水上市场晚饭<span class="tag day-tag">Day 1</span></h3><p>烤大头虾、安帕瓦特产歪头鱼、蟹肉炒饭、炒空心菜，两人约 150 元，吃得心服口服。萤火虫包船 600 泰铢，嫌冷清没坐。</p></div>
           </li>
           <li class="hot">
             <time>收尾</time><span class="node"></span>
-            <div><h3>「骑三天就不疼了」</h3><p>318 之后第一次长骑，手和屁股都疼。王师傅的结论：没别的办法，多骑就好了。明天 Day 2 继续南下。</p></div>
+            <div><h3>「骑三天就不疼了」<span class="tag day-tag">Day 1</span></h3><p>318 之后第一次长骑，手和屁股都疼。王师傅的结论：没别的办法，多骑就好了。明天 Day 2 继续南下。</p></div>
+          </li>
+          <li class="day-head latest">
+            <span></span><span class="node"></span>
+            <h3><span class="day-pill">Day 2</span><span class="day-meta">12 月 23 日 · 安帕瓦 → 七岩</span></h3>
           </li>
           <li>
             <time>上午</time><span class="node"></span>
-            <div><h3>Day 2 从安帕瓦出发，逛安帕瓦水上市场</h3><p>12 月 23 日上午从安帕瓦出发，先逛了安帕瓦水上市场。</p></div>
+            <div><h3>Day 2 从安帕瓦出发，逛安帕瓦水上市场<span class="tag day-tag latest">Day 2</span></h3><p>12 月 23 日上午从安帕瓦出发，先逛了安帕瓦水上市场。</p></div>
           </li>
           <li class="hot">
             <time>下午</time><span class="node"></span>
-            <div><h3>美功铁道市场，等火车贴脸穿过菜市场</h3><p>前一天最后一班火车是 17:40，没赶上；今天特地等到下午，在美功铁道市场等了一个多小时，终于看到火车贴脸穿过这座百年铁道菜市场。</p></div>
+            <div><h3>美功铁道市场，等火车贴脸穿过菜市场<span class="tag day-tag latest">Day 2</span></h3><p>前一天最后一班火车是 17:40，没赶上；今天特地等到下午，在美功铁道市场等了一个多小时，终于看到火车贴脸穿过这座百年铁道菜市场。</p></div>
           </li>
           <li>
             <time>17:41</time><span class="node"></span>
-            <div><h3>距七岩还有 27km</h3><p>沿海岸线南下，17:41 时距七岩还有 27km，计划一小时内骑完这段路。</p></div>
+            <div><h3>距七岩还有 27km<span class="tag day-tag latest">Day 2</span></h3><p>沿海岸线南下，17:41 时距七岩还有 27km，计划一小时内骑完这段路。</p></div>
           </li>
           <li>
             <time>19:00前</time><span class="node"></span>
-            <div><h3>抵达七岩</h3><p>赶在 19:00 前抵达七岩。</p></div>
+            <div><h3>抵达七岩<span class="tag day-tag latest">Day 2</span></h3><p>赶在 19:00 前抵达七岩。</p></div>
           </li>
           <li>
             <time>晚上</time><span class="node"></span>
-            <div><h3>入住七岩海滩索菲特度假村</h3><p>晚上入住七岩海滩的索菲特度假村。</p></div>
+            <div><h3>入住七岩海滩索菲特度假村<span class="tag day-tag latest">Day 2</span></h3><p>晚上入住七岩海滩的索菲特度假村。</p></div>
           </li>
         </ol>
       </section>

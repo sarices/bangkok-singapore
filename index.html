@@ -124,8 +124,8 @@
       .stop .meta{margin-top:8px;font-size:.82rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px}
       /* timeline */
       .timeline{position:relative;margin:6px 0 0;padding:0;list-style:none}
-      .timeline::before{content:"";position:absolute;left:63px;top:8px;bottom:8px;width:2px;background:var(--line)}
-      .timeline li{display:grid;grid-template-columns:52px 22px 1fr;gap:0 10px;padding:10px 0;position:relative}
+      .timeline::before{content:"";position:absolute;left:71px;top:8px;bottom:8px;width:2px;background:var(--line)}
+      .timeline li{display:grid;grid-template-columns:60px 22px 1fr;gap:0 10px;padding:10px 0;position:relative}
       .timeline time{font-variant-numeric:tabular-nums;font-weight:800;color:var(--teal);font-size:.92rem;text-align:right;padding-top:1px}
       .timeline .node{width:13px;height:13px;border-radius:50%;background:var(--panel);border:3px solid var(--teal);margin:5px auto 0;z-index:1}
       .timeline li.hot .node{border-color:var(--accent)}
@@ -223,8 +223,8 @@
         .chartgrid{grid-template-columns:1fr}
         .videos{grid-template-columns:1fr}
         .days{grid-template-columns:repeat(6,1fr)}
-        .timeline::before{left:53px}
-        .timeline li{grid-template-columns:44px 20px 1fr}
+        .timeline::before{left:65px}
+        .timeline li{grid-template-columns:56px 20px 1fr}
       }
       @media (prefers-reduced-motion:reduce){
         html{scroll-behavior:auto}
@@ -379,7 +379,7 @@
 
       <section id="timeline">
         <h2>骑行时间线</h2>
-        <p class="sub">按发布视频梳理：Day 1（12 月 22 日）为逐时记录，Day 2（12 月 23 日）先记一条概要（时间为视频中提及的当地时间，约数）。</p>
+        <p class="sub">按发布视频梳理：Day 1（12 月 22 日）、Day 2（12 月 23 日）逐时记录（时间为视频中提及的当地时间，约数）。</p>
         <ol class="timeline">
           <li>
             <time>10:00</time><span class="node"></span>
@@ -413,9 +413,25 @@
             <time>收尾</time><span class="node"></span>
             <div><h3>「骑三天就不疼了」</h3><p>318 之后第一次长骑，手和屁股都疼。王师傅的结论：没别的办法，多骑就好了。明天 Day 2 继续南下。</p></div>
           </li>
+          <li>
+            <time>上午</time><span class="node"></span>
+            <div><h3>Day 2 从安帕瓦出发，逛安帕瓦水上市场</h3><p>12 月 23 日上午从安帕瓦出发，先逛了安帕瓦水上市场。</p></div>
+          </li>
           <li class="hot">
-            <time>Day 2</time><span class="node"></span>
-            <div><h3>12 月 23 日：安帕瓦 → 美功铁道市场 → 七岩</h3><p>早上从安帕瓦出发，路过白天摊子不多的安帕瓦水上市场，先去美功铁道市场等了约 1.5 小时，看火车贴脸慢速碾过百年菜市场；之后沿海岸线一路向南，导航走错多绕约 3 公里，19:00 前抵达七岩，全天约 110 公里，住进海滩边 1500 元一晚的索菲特度假村。</p></div>
+            <time>下午</time><span class="node"></span>
+            <div><h3>美功铁道市场，等火车贴脸穿过菜市场</h3><p>前一天最后一班火车是 17:40，没赶上；今天特地等到下午，在美功铁道市场等了一个多小时，终于看到火车贴脸穿过这座百年铁道菜市场。</p></div>
+          </li>
+          <li>
+            <time>17:41</time><span class="node"></span>
+            <div><h3>距七岩还有 27km</h3><p>沿海岸线南下，17:41 时距七岩还有 27km，计划一小时内骑完这段路。</p></div>
+          </li>
+          <li>
+            <time>19:00前</time><span class="node"></span>
+            <div><h3>抵达七岩</h3><p>赶在 19:00 前抵达七岩。</p></div>
+          </li>
+          <li>
+            <time>晚上</time><span class="node"></span>
+            <div><h3>入住七岩海滩索菲特度假村</h3><p>晚上入住七岩海滩的索菲特度假村。</p></div>
           </li>
         </ol>
       </section>

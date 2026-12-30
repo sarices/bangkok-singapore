@@ -56,6 +56,23 @@
       h1{font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:clamp(2rem,5.2vw,3.4rem);line-height:1.16;margin:0 0 14px;font-weight:900}
       h1 .hl{color:var(--teal)}
       .lede{font-size:1.04rem;color:var(--muted);margin:0 0 20px;max-width:34em}
+      /* 长段落收起 + 「更多」弹窗（JS 加 .is-clamped 并插入按钮；无 JS 时全文照常显示） */
+      [data-more].is-clamped{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;margin-bottom:2px}
+      [data-more].clamp-2.is-clamped{-webkit-line-clamp:2;line-clamp:2}
+      .more-link{display:inline-flex;align-items:center;gap:2px;border:0;background:none;padding:4px 2px;margin:0 0 16px;min-height:2.25rem;font:inherit;font-size:.92rem;font-weight:700;color:var(--teal);cursor:pointer}
+      .more-link:hover{color:var(--accent)}
+      .more-link:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:6px}
+      .chart-card .more-link{margin-bottom:0}
+      .more-dialog{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:18px;padding:0;width:min(640px,calc(100vw - 32px));max-height:min(82dvh,760px);overflow:auto;box-shadow:var(--shadow)}
+      .more-dialog::backdrop{background:rgba(10,16,13,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+      .more-dialog[open]{animation:dlg-in .22s ease}
+      @keyframes dlg-in{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+      .more-dialog .dlg-head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 20px 12px;background:var(--panel);border-bottom:1px solid var(--line)}
+      .more-dialog .dlg-head h2{margin:0;font-size:1.22rem}
+      .more-dialog .dlg-close{flex:none;width:36px;height:36px;min-height:0;border:1px solid var(--line);border-radius:50%;background:var(--chip);color:var(--muted);font-size:1.05rem;line-height:1;cursor:pointer}
+      .more-dialog .dlg-close:hover{color:var(--ink);border-color:var(--teal)}
+      .more-dialog .dlg-close:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+      .more-dialog .dlg-body{padding:16px 20px 24px;color:var(--muted);font-size:.98rem;line-height:1.85}
       .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 18px}
       .stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
       .stat b{display:block;font-size:1.42rem;line-height:1.15;font-variant-numeric:tabular-nums}
@@ -233,7 +250,7 @@
         .sidenav .sub a{padding:5px 8px 5px 21px;font-size:.8rem;font-weight:500}
         .sidenav .sub a::before{display:none}
       }
-      @media print{.sidenav,.daynav{display:none}.timeline li[hidden]{display:grid}.timeline li.tl-anim{animation:none}}
+      @media print{.sidenav,.daynav,.more-link,.more-dialog{display:none}.timeline li[hidden]{display:grid}.timeline li.tl-anim{animation:none}[data-more].is-clamped{display:block;-webkit-line-clamp:none;line-clamp:none}}
       @media (max-width:820px){
         .hero{grid-template-columns:1fr;gap:20px}
         .mapgrid{grid-template-columns:1fr}
@@ -254,7 +271,7 @@
       @media (prefers-reduced-motion:reduce){
         html{scroll-behavior:auto}
         .reveal,.bar.anim{opacity:1;transform:none;transition:none}
-        .timeline li.tl-anim{animation:none}
+        .timeline li.tl-anim,.more-dialog[open]{animation:none}
         .progress .fill.anim,.donut .ring.anim,.stackbar .done-part.anim{transition:none}
       }
     </style>
@@ -281,7 +298,7 @@
         <div>
           <p class="kicker">王师傅の日记 · 泰国 → 新加坡</p>
           <h1>30 天，骑 2300 公里<br />从<span class="hl">曼谷</span>到<span class="hl">新加坡</span></h1>
-          <p class="lede">王师傅骑电助力自行车、史蒂文骑摩托车陪跑，两人挑战 30 天（含休息日）从曼谷一路南下到新加坡，平均每天要骑约 100 公里。第一天就先来个下马威：在曼谷的车流里「逃离」成功，傍晚落脚夜功府的安帕瓦。第二天补上没赶上的美功铁道市场，看火车贴脸碾过菜市场，再沿海岸线南下到七岩。第三天原计划 66 公里放松日，实际骑了快 80 公里到华欣，看一座 100 岁的老火车站——百年前这里的铁路直通新加坡。第四天是赶路日，沿海岸线骑约 120 公里到巴蜀——泰国菠萝之乡，离缅甸边境最近只有 11 公里。第五天是沿泰国皇家海岸的最后一天，一路全是白人游客，途经哇哥海滩——1868 年拉玛四世国王在这里笔算日全食赢了欧洲科学家；骑 76 公里到班古德，是「骑到现在最舒服的一天」。第六天睡眠指数 98 分、状态回满，从班古德沿海边和乡间小道骑约 110 公里到春蓬，晚上打车闯进一年仅九天的春蓬王子纪念兼红十字会大庙会——正值平安夜，全是本地人，一个游客都没有。第七天是圣诞节当天，先进春蓬市区吃 50 年老字号潮汕早茶，再沿 AH2 国道南下约 90 公里到榴莲之城朗松，半路拐进果园农场主修的厕所主题公园看天空厕所和黄金便便，出来赶上泰国之行第一场雨；夜宿当地最好的酒店，134 元一晚，是整个泰国之行最便宜的一晚。第八天是大暴雨赶路日：早上倾盆大雨，全副武装、防水罩全套上，把东西都装进箱子，从朗松沿 AH2 国道骑约 113 公里到素叻他尼；中途停下传 50G 素材，雨下下停停；晚上骑 30 公里夜车，20:30 过桥进城，河边、步行街、商场像到了另一个世界，住进全市最网红的蓝猴子酒店——这是真正的赶路番。第九天从素叻他尼出发，开场就说「我们目前骑了 800km」，赛程即将过 1/3；昨天淋雨的鞋还没干，穿着拖鞋骑车，沿海岸线南下约 90 公里到海边的一家度假村，最后两个 10% 以上的大坡是来泰国以来最变态的坡，穿拖鞋推车上去；还偶遇了一位前泰拳王——60kg 级冠军、打过奥运会；同行的新朋友哈基米出国一分钱没带，没现金、没换钱、没带卡，只有手机里的微信和支付宝，明天跟着他们一起走一天。</p>
+          <p class="lede" data-more="全程回顾">王师傅骑电助力自行车、史蒂文骑摩托车陪跑，两人挑战 30 天（含休息日）从曼谷一路南下到新加坡，平均每天要骑约 100 公里。第一天就先来个下马威：在曼谷的车流里「逃离」成功，傍晚落脚夜功府的安帕瓦。第二天补上没赶上的美功铁道市场，看火车贴脸碾过菜市场，再沿海岸线南下到七岩。第三天原计划 66 公里放松日，实际骑了快 80 公里到华欣，看一座 100 岁的老火车站——百年前这里的铁路直通新加坡。第四天是赶路日，沿海岸线骑约 120 公里到巴蜀——泰国菠萝之乡，离缅甸边境最近只有 11 公里。第五天是沿泰国皇家海岸的最后一天，一路全是白人游客，途经哇哥海滩——1868 年拉玛四世国王在这里笔算日全食赢了欧洲科学家；骑 76 公里到班古德，是「骑到现在最舒服的一天」。第六天睡眠指数 98 分、状态回满，从班古德沿海边和乡间小道骑约 110 公里到春蓬，晚上打车闯进一年仅九天的春蓬王子纪念兼红十字会大庙会——正值平安夜，全是本地人，一个游客都没有。第七天是圣诞节当天，先进春蓬市区吃 50 年老字号潮汕早茶，再沿 AH2 国道南下约 90 公里到榴莲之城朗松，半路拐进果园农场主修的厕所主题公园看天空厕所和黄金便便，出来赶上泰国之行第一场雨；夜宿当地最好的酒店，134 元一晚，是整个泰国之行最便宜的一晚。第八天是大暴雨赶路日：早上倾盆大雨，全副武装、防水罩全套上，把东西都装进箱子，从朗松沿 AH2 国道骑约 113 公里到素叻他尼；中途停下传 50G 素材，雨下下停停；晚上骑 30 公里夜车，20:30 过桥进城，河边、步行街、商场像到了另一个世界，住进全市最网红的蓝猴子酒店——这是真正的赶路番。第九天从素叻他尼出发，开场就说「我们目前骑了 800km」，赛程即将过 1/3；昨天淋雨的鞋还没干，穿着拖鞋骑车，沿海岸线南下约 90 公里到海边的一家度假村，最后两个 10% 以上的大坡是来泰国以来最变态的坡，穿拖鞋推车上去；还偶遇了一位前泰拳王——60kg 级冠军、打过奥运会；同行的新朋友哈基米出国一分钱没带，没现金、没换钱、没带卡，只有手机里的微信和支付宝，明天跟着他们一起走一天。</p>
           <div class="stats">
             <div class="stat"><b>Day <span class="count" data-count="9">9</span><small> / 30</small></b><span>进度天数</span></div>
             <div class="stat"><b>≈<span class="count" data-count="890">890</span><small> km</small></b><span>累计里程</span></div>
@@ -322,7 +339,7 @@
               <div class="bars" id="bars"></div>
             </div>
             <div class="bar-labels" id="bar-labels"></div>
-            <p class="note">虚线为 30 天骑完 2300 公里所需的日均里程（约 100 km/天）；前两天都在目标线以上，Day 3 是放松日，约 80 公里；Day 4 是赶路日，约 120 公里，又回到目标线以上；Day 5 沿皇家海岸骑 76 公里，是「骑到现在最舒服的一天」；Day 6 睡眠 98 分状态回满，沿海边和乡间小道骑约 110 公里到春蓬，又回到目标线以上；Day 7 圣诞节当天沿 AH2 国道南下约 90 公里到榴莲之城朗松，半路逛了厕所主题公园，出来赶上泰国之行第一场雨；Day 8 沿 AH2 国道骑约 113 公里到素叻他尼，大暴雨加 30 公里夜车，是真正的赶路日；Day 9 从素叻他尼沿海岸线南下约 90 公里到海边度假村，穿拖鞋骑车、最后两个 10% 大坡推车上去。</p>
+            <p class="note clamp-2" data-more="每日里程说明">虚线为 30 天骑完 2300 公里所需的日均里程（约 100 km/天）；前两天都在目标线以上，Day 3 是放松日，约 80 公里；Day 4 是赶路日，约 120 公里，又回到目标线以上；Day 5 沿皇家海岸骑 76 公里，是「骑到现在最舒服的一天」；Day 6 睡眠 98 分状态回满，沿海边和乡间小道骑约 110 公里到春蓬，又回到目标线以上；Day 7 圣诞节当天沿 AH2 国道南下约 90 公里到榴莲之城朗松，半路逛了厕所主题公园，出来赶上泰国之行第一场雨；Day 8 沿 AH2 国道骑约 113 公里到素叻他尼，大暴雨加 30 公里夜车，是真正的赶路日；Day 9 从素叻他尼沿海岸线南下约 90 公里到海边度假村，穿拖鞋骑车、最后两个 10% 大坡推车上去。</p>
           </div>
           <div class="chart-card">
             <h3>全程进度</h3>
@@ -350,7 +367,7 @@
 
       <section id="map-section">
         <h2>路线地图与经停点</h2>
-        <p class="sub">Day 1 从曼谷向西南骑到安帕瓦；Day 2 先补上美功铁道市场，再沿海岸线一路向南，傍晚抵达七岩（Cha-am）；Day 3 继续南下到华欣（Hua Hin），看百年火车站；Day 4 沿海岸线赶路约 120 公里到巴蜀（Prachuap Khiri Khan）；Day 5 沿皇家海岸骑 76 公里，经哇哥海滩到班古德（Ban Krut）；Day 6 沿海边和乡间小道骑约 110 公里到春蓬（Chumphon），晚上逛一年仅九天的春蓬王子纪念兼红十字会大庙会；Day 7 先进春蓬市区吃 50 年老字号潮汕早茶，再沿 AH2 国道南下约 90 公里到朗松（Lang Suan），半路拐进果园农场主修的厕所主题公园，出来赶上泰国之行第一场雨；Day 8 沿 AH2 国道骑约 113 公里到素叻他尼（Surat Thani），大暴雨加 30 公里夜车，20:30 抵达，住进全市最网红的蓝猴子酒店（Blue Monkey Hotel）；Day 9 从素叻他尼沿海岸线南下约 90 公里，穿拖鞋骑车，到素叻他尼以南海边的度假村落脚（视频未提镇名，标记为大致位置），最后两个 10% 以上的大坡推车上去，还偶遇了前泰拳王。点地图上的编号或右侧卡片可以互相对照位置。</p>
+        <p class="sub clamp-2" data-more="路线说明">Day 1 从曼谷向西南骑到安帕瓦；Day 2 先补上美功铁道市场，再沿海岸线一路向南，傍晚抵达七岩（Cha-am）；Day 3 继续南下到华欣（Hua Hin），看百年火车站；Day 4 沿海岸线赶路约 120 公里到巴蜀（Prachuap Khiri Khan）；Day 5 沿皇家海岸骑 76 公里，经哇哥海滩到班古德（Ban Krut）；Day 6 沿海边和乡间小道骑约 110 公里到春蓬（Chumphon），晚上逛一年仅九天的春蓬王子纪念兼红十字会大庙会；Day 7 先进春蓬市区吃 50 年老字号潮汕早茶，再沿 AH2 国道南下约 90 公里到朗松（Lang Suan），半路拐进果园农场主修的厕所主题公园，出来赶上泰国之行第一场雨；Day 8 沿 AH2 国道骑约 113 公里到素叻他尼（Surat Thani），大暴雨加 30 公里夜车，20:30 抵达，住进全市最网红的蓝猴子酒店（Blue Monkey Hotel）；Day 9 从素叻他尼沿海岸线南下约 90 公里，穿拖鞋骑车，到素叻他尼以南海边的度假村落脚（视频未提镇名，标记为大致位置），最后两个 10% 以上的大坡推车上去，还偶遇了前泰拳王。点地图上的编号或右侧卡片可以互相对照位置。</p>
         <div class="mapgrid">
           <div>
             <div class="provider" aria-label="选择地图底图">
@@ -783,6 +800,14 @@
       </footer>
     </div>
 
+    <dialog class="more-dialog" id="more-dialog" aria-labelledby="more-dialog-title">
+      <div class="dlg-head">
+        <h2 id="more-dialog-title"></h2>
+        <button type="button" class="dlg-close" id="more-dialog-close" aria-label="关闭">✕</button>
+      </div>
+      <div class="dlg-body" id="more-dialog-body"></div>
+    </dialog>
+
     <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
     <script>
       (function () {
@@ -1091,11 +1116,11 @@
         }
 
         /* 卡片滚动进入视野时淡入上浮；数字进入视野时递增 */
-        /* 只给纯展示元素加淡入；含按钮/链接的元素（封面、地图切换、经停卡、视频卡）
-           不参与，避免滚动到之前控件处于透明不可操作状态 */
+        /* 只给纯展示元素加淡入；含按钮/链接的元素（封面、地图切换、经停卡、视频卡，
+           以及带「更多」按钮的里程卡）不参与，避免滚动到之前控件处于透明不可操作状态 */
         var revealEls = Array.prototype.slice.call(document.querySelectorAll(
           ".stat, .routestrip, .chart-card"
-        ));
+        )).filter(function (el) { return !el.querySelector("[data-more]"); });
         window.addEventListener("beforeprint", function () {
           revealEls.forEach(function (el) { el.classList.add("in"); });
         });
@@ -1230,6 +1255,37 @@
         window.addEventListener("scroll", request, { passive: true });
         window.addEventListener("resize", request);
         update();
+      })();
+    </script>
+    <script>
+      /* 长段落收起 + 「更多」弹窗：带 data-more 的段落只显示前几行，
+         点「更多」在弹窗里看全文。全文直接取段落原文，逐日更新文字后弹窗自动跟上；
+         无 JS 或浏览器不支持 dialog 时不收起，全文照常显示。 */
+      (function () {
+        var dlg = document.getElementById("more-dialog");
+        if (!dlg || typeof dlg.showModal !== "function") return;
+        var title = document.getElementById("more-dialog-title");
+        var body = document.getElementById("more-dialog-body");
+        document.getElementById("more-dialog-close").addEventListener("click", function () { dlg.close(); });
+        dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+        Array.prototype.slice.call(document.querySelectorAll("[data-more]")).forEach(function (el) {
+          var text = el.textContent.trim();
+          if (text.length < 120) return; /* 短段落不收起 */
+          el.classList.add("is-clamped");
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "more-link";
+          btn.textContent = "更多 ›";
+          btn.setAttribute("aria-haspopup", "dialog");
+          btn.setAttribute("aria-label", "查看全文：" + el.getAttribute("data-more"));
+          btn.addEventListener("click", function () {
+            title.textContent = el.getAttribute("data-more");
+            body.textContent = text;
+            dlg.showModal();
+            dlg.scrollTop = 0;
+          });
+          el.parentNode.insertBefore(btn, el.nextSibling);
+        });
       })();
     </script>
   </body>

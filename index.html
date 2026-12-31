@@ -192,10 +192,16 @@
       .chart-card .note{margin:10px 0 0;font-size:.84rem;color:var(--muted)}
       .plot{position:relative;height:176px;margin-top:26px;border-bottom:2px solid var(--line)}
       .avgline{position:absolute;left:0;right:0;border-top:2px dashed var(--gold);pointer-events:none}
-      .avgline span{position:absolute;right:0;top:-4px;transform:translateY(-100%);font-size:.78rem;font-weight:700;color:var(--gold)}
+      /* 目标线标签贴在虚线最左端上方，实底小标签盖住身后的柱子/虚线，避免和柱子数值撞在一起；
+         z-index 只给标签本身，虚线仍在柱子数值底衬之下 */
+      .avgline span{position:absolute;left:0;top:-2px;transform:translateY(-100%);z-index:3;white-space:nowrap;font-size:.72rem;line-height:1.15;font-weight:700;color:var(--gold);background:var(--panel);border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);border-radius:6px;padding:0 6px}
       .bars{position:absolute;inset:0;display:flex;align-items:flex-end;gap:14px;padding:0 6px}
       .bar-col{flex:1;min-width:0;max-width:72px;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
-      .bar-val{font-size:.86rem;font-weight:800;font-variant-numeric:tabular-nums;margin-bottom:5px}
+      /* 数值标签带与卡片同色的实底底衬，虚线从身后经过时被盖住，不穿过文字 */
+      .bar-val{position:relative;z-index:1;font-size:.86rem;line-height:1.3;font-weight:800;font-variant-numeric:tabular-nums;margin-bottom:5px;padding:1px 5px;border-radius:5px;background:var(--panel)}
+      /* 数值贴近目标线时把标签抬到虚线上方并留出空隙（JS 按里程加类） */
+      .bar-val.lift{margin-bottom:16px}
+      .bar-val.lift-sm{margin-bottom:8px}
       .bar{width:100%;border-radius:8px 8px 0 0;background:var(--teal);transform-origin:bottom}
       .bar.latest{background:var(--accent)}
       .bar-labels{display:flex;gap:14px;padding:7px 6px 0}
@@ -206,8 +212,9 @@
       .donut .ring-bg{fill:none;stroke:var(--chip);stroke-width:13}
       .donut .ring{fill:none;stroke:var(--accent);stroke-width:13;stroke-linecap:round}
       .donut .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}
-      .donut .center b{font-size:1.55rem;font-variant-numeric:tabular-nums}
-      .donut .center span{font-size:.76rem;color:var(--muted)}
+      .donut .center b{font-size:1.55rem;line-height:1.15;white-space:nowrap;font-variant-numeric:tabular-nums}
+      /* 只给「里程完成」小字，别误伤 b 里递增数字的 span.count */
+      .donut .center>span{font-size:.76rem;color:var(--muted)}
       .legend{list-style:none;margin:0;padding:0;font-size:.92rem;display:grid;gap:7px}
       .legend li{display:flex;align-items:center;gap:8px}
       .legend .sw{flex:none;width:12px;height:12px;border-radius:3px}
@@ -262,7 +269,7 @@
         .chart-card{min-width:0;padding:16px 12px}
         .bars{gap:3px;padding:0 2px}
         .bar-labels{gap:3px;padding:7px 2px 0}
-        .bar-val{font-size:.62rem;letter-spacing:-.04em}
+        .bar-val{font-size:.62rem;letter-spacing:-.04em;padding:1px 3px}
         .bar-labels span{font-size:.6rem;letter-spacing:-.04em}
         .videos{grid-template-columns:1fr}
         .days{grid-template-columns:repeat(6,minmax(0,1fr))}
@@ -1101,7 +1108,8 @@
           var col = document.createElement("div");
           col.className = "bar-col";
           var val = document.createElement("span");
-          val.className = "bar-val";
+          /* 贴近 100km 目标线的数值标签抬到虚线上方留空隙，避免虚线穿过文字 */
+          val.className = "bar-val" + (km >= 85 && km < 100 ? " lift" : km >= 100 && km <= 105 ? " lift-sm" : "");
           val.textContent = "≈" + km;
           var bar = document.createElement("div");
           bar.className = "bar" + (i === dailyKm.length - 1 ? " latest" : "");
